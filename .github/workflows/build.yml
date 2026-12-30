@@ -4,20 +4,12 @@ on: [push]
 jobs:
   build:
     runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/theos/theos:latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install Dependencies & Theos
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y fakeroot zip unzip clang lld llvm
-          BASE="https://github.com"
-          git clone --recursive "${BASE}/theos/theos.git" $HOME/theos
-          curl -LO "${BASE}/theos/sdks/archive/master.zip"
-          unzip master.zip
-          mv sdks-master/*.sdk $HOME/theos/sdks/
       - name: Build
         run: |
-          export THEOS=$HOME/theos
           make package
       - name: Upload Dylib
         uses: actions/upload-artifact@v4
