@@ -3,11 +3,11 @@ on: [push]
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-    container:
-      image: ghcr.io/theos/theos:latest
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Setup Theos
+        uses: waruhachi/theos-action@v2.6.6
       - name: Build
         run: |
           make package
