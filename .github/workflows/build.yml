@@ -3,11 +3,13 @@ on: [push]
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install Theos
+      - name: Install Dependencies & Theos
         run: |
+          sudo apt-get update
+          sudo apt-get install -y fakeroot zip unzip clang lld llvm
           BASE="https://github.com"
           git clone --recursive "${BASE}/theos/theos.git" $HOME/theos
           curl -LO "${BASE}/theos/sdks/archive/master.zip"
