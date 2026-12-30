@@ -1,0 +1,8 @@
+Package: com.mypopup.tweak
+Name: MyPopup
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Custom Startup Popup
+Maintainer: Admin
+Author: Admin
+Section: Tweaks
